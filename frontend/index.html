@@ -1,250 +1,325 @@
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketplace A | Student 73198</title>
 
-// CREATE PRODUCT CARD
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-function createProductElement(product, source) {
-    const card = document.createElement("div");
-    card.className = "product " + source;
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #243247;
+        }
 
-    const name = document.createElement("h3");
-    name.textContent = product.name || "Unnamed product";
+        header {
+            background: #164e8a;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
 
-    const description = document.createElement("p");
-    description.textContent = product.description || "";
+        header h1 {
+            margin: 0 0 10px;
+        }
 
-    const price = document.createElement("p");
-    price.textContent = "Price: " + product.price;
+        header p {
+            margin: 0;
+            color: #dbeafe;
+        }
 
-    card.append(name, description, price);
+        main {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
 
-    if (source === "local") {
-        const editButton = document.createElement("button");
-        editButton.type = "button";
-        editButton.textContent = "Edit";
+        section {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
 
-        editButton.addEventListener("click", function() {
-            editProduct(product);
-        });
+        h2 {
+            margin-top: 0;
+            color: #164e8a;
+        }
 
-        const deleteButton = document.createElement("button");
-        deleteButton.type = "button";
-        deleteButton.textContent = "Delete";
-        deleteButton.className = "delete";
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 15px 0 6px;
+        }
 
-        deleteButton.addEventListener("click", function() {
-            deleteProduct(product.id);
-        });
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd5e0;
+            border-radius: 6px;
+            font: inherit;
+        }
 
-        card.append(editButton, deleteButton);
+        textarea {
+            min-height: 90px;
+        }
+
+        button {
+            background: #164e8a;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 11px 18px;
+            margin-top: 12px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #103c6b;
+        }
+
+        button.delete {
+            background: #c62828;
+        }
+
+        button.delete:hover {
+            background: #9f1f1f;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(230px, 1fr)
+            );
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .product {
+            border: 1px solid #dbe3ee;
+            border-radius: 10px;
+            padding: 18px;
+            background: #fafcff;
+        }
+
+        .product h3 {
+            margin-top: 0;
+        }
+
+        .product p {
+            overflow-wrap: anywhere;
+        }
+
+        .product button {
+            margin-right: 8px;
+        }
+
+        .external {
+            border-left: 4px solid #16a34a;
+        }
+
+        .local {
+            border-left: 4px solid #2563eb;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            background: #dbeafe;
+            color: #164e8a;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .external .badge {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        #message {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Marketplace A</h1>
+    <p>Cross-Application REST API Integration</p>
+    <p>Student ID: 73198</p>
+</header>
+
+<main>
+
+    <section>
+        <h2>Add New Product</h2>
+
+        <form id="productForm">
+
+            <label for="name">Product Name</label>
+            <input
+                type="text"
+                id="name"
+                required
+                maxlength="100"
+            >
+
+            <label for="description">Description</label>
+            <textarea id="description"></textarea>
+
+            <label for="price">Price</label>
+            <input
+                type="number"
+                id="price"
+                min="0"
+                step="0.01"
+                required
+            >
+
+            <button type="submit">
+                Add Product
+            </button>
+
+        </form>
+
+        <p id="message" role="status"></p>
+    </section>
+
+    <section>
+        <h2>Our Products</h2>
+        <p>Products stored in Marketplace A's database.</p>
+
+        <button id="refreshProducts" type="button">
+            Refresh Products
+        </button>
+
+        <div id="localProducts" class="products">
+            Loading products...
+        </div>
+    </section>
+
+    <section>
+        <h2>External Supplier Products</h2>
+        <p>
+            Products retrieved through our partner's REST API.
+        </p>
+
+        <button id="refreshExternal" type="button">
+            Refresh External Products
+        </button>
+
+        <div id="externalProducts" class="products">
+            Loading external products...
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    Marketplace A | Team Project IT
+</footer>
+
+<script>
+    // Replace this with your public backend URL after deployment.
+    // Leave it empty while running locally through the same server.
+    const API_BASE_URL = "";
+
+    const productForm = document.getElementById("productForm");
+    const localContainer = document.getElementById("localProducts");
+    const externalContainer = document.getElementById("externalProducts");
+    const message = document.getElementById("message");
+
+    function showMessage(text) {
+        message.textContent = text;
     }
 
-    return card;
-}
+    async function apiRequest(path, options = {}) {
+        const response = await fetch(API_BASE_URL + path, options);
 
-// DISPLAY PRODUCTS
+        if (!response.ok) {
+            throw new Error("HTTP error: " + response.status);
+        }
 
-function displayProducts(container, products, source) {
-    if (!Array.isArray(products)) {
-        throw new Error("Invalid product response");
+        if (response.status === 204) {
+            return null;
+        }
+
+        return response.json();
     }
 
-    container.replaceChildren();
+    function createProductElement(product, source) {
+        const card = document.createElement("div");
+        card.className = "product " + source;
 
-    if (products.length === 0) {
-        container.textContent = "No products found.";
-        return;
+        const badge = document.createElement("span");
+        badge.className = "badge";
+        badge.textContent =
+            source === "local" ? "Our Product" : "External Supplier";
+
+        const name = document.createElement("h3");
+        name.textContent = product.name || "Unnamed product";
+
+        const description = document.createElement("p");
+        description.textContent = product.description || "";
+
+        const price = document.createElement("p");
+        price.textContent = "Price: " + product.price;
+
+        card.append(badge, name, description, price);
+
+        if (source === "local") {
+            const editButton = document.createElement("button");
+            editButton.type = "button";
+            editButton.textContent = "Edit";
+
+            editButton.addEventListener("click", function() {
+                editProduct(product);
+            });
+
+            const deleteButton = document.createElement("button");
+            deleteButton.type = "button";
+            deleteButton.textContent = "Delete";
+            deleteButton.className = "delete";
+
+            deleteButton.addEventListener("click", function() {
+                deleteProduct(product.id);
+            });
+
+            card.append(editButton, deleteButton);
+        }
+
+        return card;
     }
 
-    products.forEach(function(product) {
-        container.appendChild(
-            createProductElement(product, source)
-        );
-    });
-}
+    function displayProducts(container, products, source) {
+        if (!Array.isArray(products)) {
+            throw new Error("Invalid product response");
+        }
 
-// LOAD MARKETPLACE A PRODUCTS
+        container.replaceChildren();
 
-async function loadProducts() {
-    localContainer.textContent = "Loading products...";
+        if (products.length === 0) {
+            container.textContent = "No products found.";
+            return;
+        }
 
-    try {
-        const products = await apiRequest("/products");
-
-        displayProducts(
-            localContainer,
-            products,
-            "local"
-        );
-
-        console.log("Products loaded successfully");
-
-    } catch (error) {
-        console.error("Product loading error:", error);
-
-        localContainer.textContent =
-            "Unable to load products. Check backend connection.";
-    }
-}
-
-// ADD NEW PRODUCT
-
-productForm.addEventListener("submit", async function(event) {
-    event.preventDefault();
-
-    const name = document.getElementById("name").value.trim();
-    const description = document.getElementById("description").value;
-    const priceInput = document.getElementById("price").value;
-    const price = Number(priceInput);
-
-    if (
-        !name ||
-        priceInput === "" ||
-        !Number.isFinite(price) ||
-        price < 0
-    ) {
-        showMessage("Please enter valid product information.");
-        return;
-    }
-
-    const product = {
-        name: name,
-        description: description,
-        price: price
-    };
-
-    try {
-        await apiRequest("/products", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(product)
-        });
-
-        showMessage("Product added successfully!");
-        productForm.reset();
-        await loadProducts();
-
-    } catch (error) {
-        console.error(error);
-        showMessage("Could not add product.");
-    }
-});
-
-// EDIT PRODUCT
-
-async function editProduct(product) {
-    const name = prompt("Product name:", product.name);
-
-    if (name === null || !name.trim()) return;
-
-    const description = prompt(
-        "Description:",
-        product.description || ""
-    );
-
-    if (description === null) return;
-
-    const priceInput = prompt("Price:", product.price);
-
-    if (priceInput === null) return;
-
-    const price = Number(priceInput);
-
-    if (
-        priceInput.trim() === "" ||
-        !Number.isFinite(price) ||
-        price < 0
-    ) {
-        showMessage("Invalid price.");
-        return;
-    }
-
-    try {
-        await apiRequest(
-            "/products/" + encodeURIComponent(product.id),
-            {
-                method: "PUT",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    name: name.trim(),
-                    description: description,
-                    price: price
-                })
-            }
-        );
-
-        showMessage("Product updated successfully!");
-        await loadProducts();
-
-    } catch (error) {
-        console.error(error);
-        showMessage("Could not update product.");
-    }
-}
-
-// DELETE PRODUCT
-
-async function deleteProduct(id) {
-    if (!confirm("Are you sure you want to delete this product?")) {
-        return;
-    }
-
-    try {
-        await apiRequest(
-            "/products/" + encodeURIComponent(id),
-            {
-                method: "DELETE"
-            }
-        );
-
-        showMessage("Product deleted successfully!");
-        await loadProducts();
-
-    } catch (error) {
-        console.error(error);
-        showMessage("Could not delete product.");
-    }
-}
-
-// LOAD EXTERNAL PRODUCTS
-
-async function loadExternalProducts() {
-    externalContainer.textContent =
-        "Loading external products...";
-
-    try {
-        const products = await apiRequest("/external-products");
-
-        displayProducts(
-            externalContainer,
-            products,
-            "external"
-        );
-
-    } catch (error) {
-        console.error("External API error:", error);
-
-        externalContainer.textContent =
-            "External supplier temporarily unavailable.";
-    }
-}
-
-// BUTTON EVENTS
-
-document.getElementById("refreshProducts")
-    .addEventListener("click", loadProducts);
-
-document.getElementById("refreshExternal")
-    .addEventListener("click", loadExternalProducts);
-
-// LOAD PRODUCTS AUTOMATICALLY
-
-loadProducts();
-loadExternalProducts();
-
-</script>
-</body>
-</html>
+        products.forEach(function(product) {
+            container.appendChild(
+            
