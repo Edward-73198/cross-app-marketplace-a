@@ -156,6 +156,9 @@ The screenshots folder will contain:
 
 ![Local Products](local-products.png)
 ![Marketplace A Homepage](marketplace-homepage.png)
+#### External Supplier Products
+
+![External Supplier Products](external-products.png)
 Screenshots will be added after capturing them.
 
 ### 10. Conclusion
