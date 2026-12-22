@@ -151,7 +151,9 @@ The screenshots folder will contain:
 2. Local products from Supabase
 3. External products from Glow Beauty Boutique
 4. Marketplace A REST API JSON response
+#### Marketplace A Homepage
 
+![Marketplace A Homepage](marketplace-homepage.png)
 Screenshots will be added after capturing them.
 
 ### 10. Conclusion
