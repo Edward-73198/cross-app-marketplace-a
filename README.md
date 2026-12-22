@@ -127,21 +127,52 @@ Each application manages its own database.
 
 ### 8. Running Marketplace A Locally
 
+#### Requirements
+- Node.js
+- npm
+- Git
+- Supabase project credentials
+
+#### Installation
+
 1. Clone the repository:
 
-   git clone https://github.com/Edward-73198/cross-app-marketplace-a.git
+```bash
+git clone https://github.com/Edward-73198/cross-app-marketplace-a.git
+```
 
-2. Open the project folder.
+2. Open the backend folder:
 
-3. Install the backend dependencies using npm install.
+```bash
+cd cross-app-marketplace-a/backend
+```
 
-4. Configure the required environment variables in a local .env file.
+3. Install dependencies:
 
-5. Start the backend using the project's configured start command.
+```bash
+npm install
+```
+
+4. Create a `.env` file inside the backend folder with:
+
+```env
+SUPABASE_URL=your_supabase_project_url
+SUPABASE_SECRET_KEY=your_supabase_secret_key
+PARTNER_API_URL=https://cross-application-rest-api.onrender.com
+PORT=3000
+```
+
+5. Start the backend:
+
+```bash
+npm start
+```
 
 6. Open the frontend using a local development server.
 
-7. Verify that local and external products are displayed.
+7. Verify that local and external products load successfully.
+
+**Security:** Never commit the `.env` file or secret keys to GitHub.
 
 ### 9. Screenshots
 
