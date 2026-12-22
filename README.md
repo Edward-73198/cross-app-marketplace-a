@@ -152,7 +152,9 @@ The screenshots folder will contain:
 3. External products from Glow Beauty Boutique
 4. Marketplace A REST API JSON response
 #### Marketplace A Homepage
+#### Local Products
 
+![Local Products](local-products.png)
 ![Marketplace A Homepage](marketplace-homepage.png)
 Screenshots will be added after capturing them.
 
