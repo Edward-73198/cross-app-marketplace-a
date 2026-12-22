@@ -114,7 +114,7 @@ Marketplace A:
 - Backend: Node.js and Express
 - Database: Supabase
 - Hosting: GitHub Pages and Render
-
+  ![Marketplace A Architecture Diagram](Designer%20%281%29.png)
 Glow Beauty Boutique:
 - Frontend: Vaadin
 - Backend: Java Spring Boot
