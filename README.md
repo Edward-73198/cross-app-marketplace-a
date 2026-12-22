@@ -157,6 +157,9 @@ The screenshots folder will contain:
 ![Local Products](local-products.png)
 ![Marketplace A Homepage](marketplace-homepage.png)
 #### External Supplier Products
+#### REST API JSON Response
+
+![Marketplace A REST API Response](api-response.png)
 
 ![External Supplier Products](external-products.png)
 Screenshots will be added after capturing them.
